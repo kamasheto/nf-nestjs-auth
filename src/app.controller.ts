@@ -8,7 +8,7 @@ import { IsAdminGuard } from './common/guards/is-admin.guard';
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  // @Public()
+  @Public()
   @Get('health')
   pingHealth(): { message: string } {
     return this.appService.getHello();
