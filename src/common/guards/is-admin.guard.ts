@@ -1,13 +1,13 @@
 import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { isPublicRoute } from './is-public.util';
+import { isPublicHandler } from './is-public.util';
 
 @Injectable()
 export class IsAdminGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
-    if (isPublicRoute(context, this.reflector)) {
+    if (isPublicHandler(context, this.reflector)) {
       return true;
     }
 

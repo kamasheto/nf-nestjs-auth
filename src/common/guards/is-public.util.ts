@@ -13,3 +13,16 @@ export function isPublicRoute(
     ]) ?? false
   );
 }
+
+/**
+ * Only true when @Public() is declared on the handler itself. Used by guards
+ * that are attached at method level (e.g. via @UseGuards on a single route),
+ * so a controller-wide @Public() can't silently override an explicit,
+ * nearer guard.
+ */
+export function isPublicHandler(
+  context: ExecutionContext,
+  reflector: Reflector,
+): boolean {
+  return reflector.get<boolean>(IS_PUBLIC_KEY, context.getHandler()) ?? false;
+}
