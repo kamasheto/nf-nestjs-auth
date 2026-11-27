@@ -3,6 +3,7 @@ import { AppService } from './app.service';
 import { Public } from './common/decorators/public.decorator';
 import { IsAdminGuard } from './common/guards/is-admin.guard';
 
+// Runs first, other guards will not be executed if this is set
 // @Public()
 @Controller()
 export class AppController {
