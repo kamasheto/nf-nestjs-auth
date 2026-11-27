@@ -27,6 +27,7 @@ export class AuthService {
 
   login(user: AuthenticatedUser) {
     const payload = {
+      name: user.name,
       email: user.email,
       sub: user.id,
       roles: user.roles,

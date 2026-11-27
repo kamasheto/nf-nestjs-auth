@@ -13,6 +13,8 @@ export class IsAdminGuard implements CanActivate {
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const request = context.switchToHttp().getRequest();
+    console.log(`My user is `, request.user);
+
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
     return request.user?.roles?.includes('admin') ?? false;
   }
